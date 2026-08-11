@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Conteúdo — Isabella Formagini</title>
+<meta name="description" content="Sistema pessoal de pauta diária, parcerias e metas para conteúdo Beauty & Lifestyle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FAF5EC;
+    --paper:#FFFDF9;
+    --ink:#241C1B;
+    --ink-soft:#6E645D;
+    --ink-faint:#9C9088;
+    --wine:#7A1F3D;
+    --wine-deep:#4E1428;
+    --wine-tint:#F3E1E5;
+    --rose:#D8A7A0;
+    --sage:#6E7C5A;
+    --sage-tint:#E7EBDC;
+    --gold:#A87D3C;
+    --gold-tint:#F1E6D2;
+    --line:#E7DCC9;
+    --line-strong:#D3C3A3;
+    --shadow: 0 1px 2px rgba(36,28,27,0.04), 0 8px 24px rgba(36,28,27,0.05);
+    --coral:#C1613D;
+    --coral-tint:#F4E1D6;
+    --plum:#5B4B8A;
+    --plum-tint:#E7E3F2;
+    --teal:#2E6E64;
+    --teal-tint:#DCEBE7;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:840px;margin:0 auto;padding:0 24px 90px;}
+
+  /* HERO */
+  .hero{
+    background:linear-gradient(165deg,var(--wine-deep) 0%,var(--wine) 62%,#8E2A48 100%);
+    color:var(--ivory);
+    padding:52px 24px 64px;
+    margin-bottom:-40px;
+  }
+  .hero-inner{max-width:840px;margin:0 auto;}
+  .eyebrow{
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--rose);font-weight:700;margin-bottom:14px;
+  }
+  h1{
+    font-family:'Fraunces',serif;font-weight:500;font-size:44px;
+    line-height:1.05;margin:0 0 16px;color:#fff;
+  }
+  h1 em{font-style:italic;color:var(--rose);}
+  .hero p.sub{font-size:15.5px;color:#EBD9DB;line-height:1.65;max-width:500px;margin:0 0 26px;}
+  .stat-row{display:flex;gap:12px;flex-wrap:wrap;}
+  .stat{
+    background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);
+    border-radius:12px;padding:12px 18px;min-width:120px;
+  }
+  .stat .num{font-family:'Fraunces',serif;font-size:24px;font-weight:600;color:#fff;line-height:1;}
+  .stat .label{font-size:11.5px;color:#DCC3C7;margin-top:6px;letter-spacing:.02em;}
+
+  /* NAV */
+  .nav-card{
+    background:var(--paper);border-radius:16px;box-shadow:var(--shadow);
+    padding:6px;display:flex;gap:2px;flex-wrap:wrap;position:relative;z-index:2;
+    margin-bottom:32px;
+  }
+  nav button{
+    flex:1;min-width:100px;background:none;border:none;font-family:'Manrope',sans-serif;
+    font-size:13.5px;font-weight:600;color:var(--ink-soft);padding:12px 10px;cursor:pointer;
+    border-radius:11px;transition:all .15s;
+  }
+  nav button:hover{background:var(--ivory);color:var(--ink);}
+  nav button.active{background:var(--wine);color:#fff;}
+  nav button[data-tab="parceriadodia"].active{background:var(--coral);}
+  nav button[data-tab="calendario"].active{background:var(--teal);}
+  nav button[data-tab="parcerias"].active{background:var(--gold);}
+  nav button[data-tab="produtos"].active{background:var(--sage);}
+  nav button[data-tab="formulas"].active{background:var(--plum);}
+  nav button[data-tab="metas"].active{background:var(--wine-deep);}
+
+  section[id="tab-hoje"] .card{border-top:4px solid var(--wine);}
+  section[id="tab-hoje"] .card h2{color:var(--wine-deep);}
+  section[id="tab-parceriadodia"] .card{border-top:4px solid var(--coral);}
+  section[id="tab-parceriadodia"] .card h2{color:var(--coral);}
+  section[id="tab-calendario"] .card{border-top:4px solid var(--teal);}
+  section[id="tab-calendario"] .card h2{color:var(--teal);}
+  section[id="tab-parcerias"] .card{border-top:4px solid var(--gold);}
+  section[id="tab-parcerias"] .card h2{color:#6B4E1F;}
+  section[id="tab-produtos"] .card{border-top:4px solid var(--sage);}
+  section[id="tab-produtos"] .card h2{color:#3F4A32;}
+  section[id="tab-formulas"] .card{border-top:4px solid var(--plum);}
+  section[id="tab-formulas"] .card h2{color:var(--plum);}
+  section[id="tab-metas"] .card{border-top:4px solid var(--wine-deep);}
+
+  section{display:none;}
+  section.active{display:block;animation:fade .25s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:16px;
+    padding:26px 26px;margin-bottom:18px;box-shadow:var(--shadow);
+  }
+  .card h2{font-family:'Fraunces',serif;font-weight:600;font-size:21px;margin:0 0 4px;}
+  .card .desc{font-size:13.5px;color:var(--ink-soft);margin-bottom:18px;line-height:1.55;}
+  .section-title{font-family:'Fraunces',serif;font-size:15px;font-weight:600;color:var(--wine-deep);margin:22px 0 10px;}
+  .section-title:first-child{margin-top:0;}
+
+  /* DAY STRIP */
+  .day-strip{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px;}
+  .day-btn{
+    flex:1;min-width:64px;background:var(--ivory);border:1.5px solid var(--line);
+    border-radius:11px;padding:11px 4px;font-size:13px;font-weight:600;color:var(--ink-soft);
+    cursor:pointer;text-align:center;transition:all .15s;font-family:'Manrope',sans-serif;
+  }
+  .day-btn:hover{border-color:var(--line-strong);}
+  .day-btn.today{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-tint);}
+  .day-btn.selected{background:var(--wine);color:#fff;border-color:var(--wine);}
+  section[id="tab-parceriadodia"] .day-btn.selected,
+  section[id="tab-parceriadodia"] button.primary{background:var(--coral);border-color:var(--coral);}
+  section[id="tab-parceriadodia"] button.primary:hover{background:#A34F30;}
+  section[id="tab-parceriadodia"] input[type="text"]:focus,
+  section[id="tab-parceriadodia"] select:focus{border-color:var(--coral);}
+  section[id="tab-produtos"] button.primary{background:var(--sage);}
+  section[id="tab-produtos"] button.primary:hover{background:#57633F;}
+  section[id="tab-produtos"] textarea:focus{border-color:var(--sage);}
+  section[id="tab-produtos"] .product-block .p-title{color:#3F4A32;}
+  section[id="tab-parcerias"] .progress-fill{background:linear-gradient(90deg,var(--gold),#C9A15E);}
+  section[id="tab-parcerias"] input[type="checkbox"]{accent-color:var(--gold);}
+  section[id="tab-parcerias"] .p-name{color:#6B4E1F;}
+  section[id="tab-formulas"] .f-step{background:var(--plum-tint);color:var(--plum);}
+  section[id="tab-formulas"] .week-head, section[id="tab-formulas"] .t-name{color:var(--plum);}
+  section[id="tab-calendario"] .cal-fmt{color:var(--teal);}
+  section[id="tab-calendario"] .week-head{color:var(--teal);border-bottom-color:var(--teal);}
+  section[id="tab-metas"] input[type="checkbox"]{accent-color:var(--wine-deep);}
+
+  .tag{
+    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;
+    text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-right:8px;
+  }
+  .tag-beauty{background:var(--wine-tint);color:var(--wine-deep);}
+  .tag-lifestyle{background:var(--sage-tint);color:#3F4A32;}
+  .tag-reviews{background:var(--gold-tint);color:#6B4E1F;}
+  .tag-bastidores{background:#EAE4DC;color:#524A3E;}
+
+  .idea-list{list-style:none;padding:0;margin:16px 0 0;}
+  .idea-list li{
+    display:flex;gap:11px;align-items:flex-start;font-size:14.5px;line-height:1.6;
+    padding:10px 0;border-top:1px solid var(--line);
+  }
+  .idea-list li:first-child{border-top:none;}
+  .idea-list li:before{content:"–";color:var(--rose);font-weight:700;flex-shrink:0;}
+
+  .note{
+    background:var(--gold-tint);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;
+    padding:13px 17px;font-size:13.5px;color:#5B4520;line-height:1.6;margin-top:18px;
+  }
+
+  /* PROGRESS */
+  .progress-wrap{margin-bottom:22px;}
+  .progress-track{height:9px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:9px;}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--wine),var(--rose));border-radius:999px;transition:width .3s;width:0%;}
+  .progress-label{font-size:13.5px;color:var(--ink-soft);display:flex;justify-content:space-between;font-weight:600;}
+
+  .parceria{display:flex;gap:13px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line);}
+  .parceria:first-child{border-top:none;}
+  .parceria input{margin-top:3px;width:18px;height:18px;accent-color:var(--wine);flex-shrink:0;cursor:pointer;}
+  .parceria .p-name{font-size:11.5px;font-weight:700;color:var(--wine-deep);text-transform:uppercase;letter-spacing:.03em;margin-bottom:3px;}
+  .parceria .p-idea{font-size:14.5px;line-height:1.55;}
+  .parceria.done .p-idea{color:var(--ink-faint);text-decoration:line-through;}
+
+  textarea{
+    width:100%;min-height:78px;font-family:'Manrope',sans-serif;font-size:14px;
+    padding:13px 15px;border:1.5px solid var(--line-strong);border-radius:11px;background:var(--ivory);
+    resize:vertical;color:var(--ink);
+  }
+  textarea:focus{outline:none;border-color:var(--wine);}
+  button.primary{
+    margin-top:13px;background:var(--wine);color:#fff;border:none;border-radius:11px;
+    padding:12px 22px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Manrope',sans-serif;
+    transition:background .15s;
+  }
+  button.primary:hover{background:var(--wine-deep);}
+
+  .product-out{margin-top:20px;display:flex;flex-direction:column;gap:16px;}
+  .product-block{border-top:1px solid var(--line);padding-top:16px;}
+  .product-block:first-child{border-top:none;padding-top:0;}
+  .product-block .p-title{font-family:'Fraunces',serif;font-size:16.5px;font-weight:600;margin-bottom:9px;color:var(--wine-deep);text-transform:capitalize;}
+
+  .goal-item{display:flex;gap:13px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);font-size:14.5px;}
+  .goal-item:first-child{border-top:none;}
+  .goal-item input{margin-top:3px;width:18px;height:18px;accent-color:var(--wine);cursor:pointer;flex-shrink:0;}
+  .goal-item.done span{text-decoration:line-through;color:var(--ink-faint);}
+
+  .golden{
+    background:linear-gradient(160deg,var(--wine-deep),var(--wine));color:var(--ivory);
+    border-radius:16px;padding:28px 28px;margin-top:8px;
+  }
+  .golden .g-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);margin-bottom:12px;font-weight:700;}
+  .golden p{font-family:'Fraunces',serif;font-style:italic;font-size:19px;line-height:1.55;margin:0;}
+
+  /* WEEK CALENDAR */
+  .week-block{margin-bottom:6px;}
+  .week-head{
+    font-family:'Fraunces',serif;font-size:14px;font-weight:600;color:var(--wine-deep);
+    margin:20px 0 10px;padding-bottom:8px;border-bottom:1.5px solid var(--line-strong);
+  }
+  .week-head:first-child{margin-top:0;}
+  .cal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .cal-item{
+    background:var(--ivory);border:1px solid var(--line);border-radius:10px;
+    padding:11px 13px;font-size:13px;line-height:1.5;
+  }
+  .cal-item .cal-fmt{font-size:10.5px;font-weight:700;color:var(--wine);text-transform:uppercase;letter-spacing:.03em;margin-bottom:3px;}
+
+  /* TRELLO */
+  .trello-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+  .trello-col{
+    background:var(--ivory);border:1px solid var(--line);border-radius:11px;padding:14px 15px;
+  }
+  .trello-col .t-name{font-size:13.5px;font-weight:700;margin-bottom:4px;}
+  .trello-col .t-desc{font-size:12px;color:var(--ink-soft);line-height:1.5;}
+
+  /* FORMULA CARDS */
+  .formula-grid{display:grid;grid-template-columns:1fr;gap:12px;}
+  .formula-card{background:var(--ivory);border:1px solid var(--line);border-radius:12px;padding:16px 18px;}
+  .formula-card .f-title{font-family:'Fraunces',serif;font-weight:600;font-size:15.5px;margin-bottom:10px;color:var(--wine-deep);}
+  .formula-steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+  .f-step{
+    background:var(--wine-tint);color:var(--wine-deep);font-size:12px;font-weight:600;
+    padding:6px 12px;border-radius:999px;
+  }
+  .f-arrow{color:var(--ink-faint);font-size:13px;}
+
+  footer{margin-top:44px;font-size:12px;color:var(--ink-faint);text-align:center;}
+
+  @media (max-width: 560px){
+    h1{font-size:33px;}
+    .wrap{padding:0 16px 70px;}
+    .hero{padding:44px 16px 56px;}
+    .cal-grid, .trello-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Isabella Formagini · beauty & lifestyle creator</div>
+    <h1>Seu sistema de <em>pauta diária</em></h1>
+    <p class="sub">De 16,5k a 20k seguidores até o fim do ano. Um clique por dia te diz o que gravar, editar e postar — sem perder as parcerias no caminho e sem misturar tudo com o casamento.</p>
+    <div class="stat-row">
+      <div class="stat"><div class="num">16,5k → 20k</div><div class="label">meta de seguidores</div></div>
+      <div class="stat"><div class="num">4 + 2</div><div class="label">reels e carrosséis / semana</div></div>
+      <div class="stat"><div class="num">18</div><div class="label">parcerias pendentes</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav class="nav-card">
+    <button class="tab-btn active" data-tab="hoje">Hoje</button>
+    <button class="tab-btn" data-tab="parceriadodia">Parceria do dia</button>
+    <button class="tab-btn" data-tab="calendario">Calendário</button>
+    <button class="tab-btn" data-tab="parcerias">Parcerias</button>
+    <button class="tab-btn" data-tab="produtos">Produtos</button>
+    <button class="tab-btn" data-tab="formulas">Fórmulas</button>
+    <button class="tab-btn" data-tab="metas">Metas</button>
+  </nav>
+
+  <!-- HOJE -->
+  <section id="tab-hoje" class="active">
+    <div class="card">
+      <h2>O que postar hoje</h2>
+      <div class="desc">Escolha o dia da semana. Você recebe exatamente o que gravar de manhã, à tarde e à noite — não é sugestão vaga, é o passo a passo do dia.</div>
+      <div class="day-strip" id="dayStrip"></div>
+      <div id="dayOutput"></div>
+      <div class="note" id="parceriaHint"></div>
+    </div>
+  </section>
+
+  <!-- PARCERIA DO DIA -->
+  <section id="tab-parceriadodia">
+    <div class="card">
+      <h2>Gerar plano para uma parceria</h2>
+      <div class="desc">Digite o nome da marca/parceria que você vai postar hoje e escolha o tipo. O sistema te dá o roteiro do dia — teaser de manhã, interação à tarde, entrega à noite — pra criar recorrência de conteúdo beauty com bons resultados.</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+        <input type="text" id="parceriaNome" placeholder="ex: sobrancelha, Sítio Caetê..." style="flex:2;min-width:180px;font-family:'Manrope',sans-serif;font-size:14px;padding:12px 14px;border:1.5px solid var(--line-strong);border-radius:11px;background:var(--ivory);color:var(--ink);">
+        <select id="parceriaTipo" style="flex:1;min-width:150px;font-family:'Manrope',sans-serif;font-size:14px;padding:12px 14px;border:1.5px solid var(--line-strong);border-radius:11px;background:var(--ivory);color:var(--ink);">
+          <option value="beauty">Produto beauty</option>
+          <option value="vestuario">Vestuário / acessório</option>
+          <option value="alimentacao">Alimentação</option>
+          <option value="local">Local / evento</option>
+          <option value="servico">Serviço / profissional</option>
+        </select>
+      </div>
+      <button class="primary" id="genParceriaBtn">Gerar plano do dia</button>
+      <div id="parceriaOut"></div>
+    </div>
+  </section>
+
+  <!-- CALENDÁRIO -->
+  <section id="tab-calendario">
+    <div class="card">
+      <h2>Calendário do mês</h2>
+      <div class="desc">Pauta sugerida para as 4 semanas, pronta para copiar direto no Trello.</div>
+      <div id="calendarBlocks"></div>
+    </div>
+  </section>
+
+  <!-- PARCERIAS -->
+  <section id="tab-parcerias">
+    <div class="card">
+      <h2>Suas 18 parcerias, já transformadas</h2>
+      <div class="desc">Cada uma virou um formato de conteúdo de valor, não propaganda. Marque conforme for gravando.</div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>Progresso</span><span id="progressText">0 / 18</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <div id="parceriasList"></div>
+      <div class="note"><b>Prazo:</b> as 18 precisam estar postadas até 31 de agosto.<br>Regra de intercalação: nunca duas parcerias seguidas. Sempre encaixe 1 conteúdo Beauty ou Lifestyle próprio entre elas — assim o algoritmo entende que seu perfil é de beleza, não de publicidade.</div>
+    </div>
+  </section>
+
+  <!-- PRODUTOS -->
+  <section id="tab-produtos">
+    <div class="card">
+      <h2>O que testar essa semana</h2>
+      <div class="desc">Liste os produtos que você já tem em casa, um por linha (ex: sérum vitamina C, batom vermelho, perfume floral). O sistema devolve um formato de conteúdo pronto pra cada um.</div>
+      <textarea id="productInput" placeholder="sérum vitamina C&#10;batom vermelho&#10;perfume floral&#10;creme para cabelo"></textarea>
+      <br>
+      <button class="primary" id="genBtn">Gerar ideias</button>
+      <div class="product-out" id="productOut"></div>
+    </div>
+  </section>
+
+  <!-- FÓRMULAS -->
+  <section id="tab-formulas">
+    <div class="card">
+      <h2>Fórmulas de formato</h2>
+      <div class="desc">A estrutura muda de assunto todo dia, mas nunca muda de forma. Isso é o que treina o algoritmo a reconhecer seu conteúdo.</div>
+      <div class="formula-grid">
+        <div class="formula-card">
+          <div class="f-title">Reels</div>
+          <div class="formula-steps">
+            <span class="f-step">3s · gancho forte</span><span class="f-arrow">→</span>
+            <span class="f-step">15s · mostra</span><span class="f-arrow">→</span>
+            <span class="f-step">final · resultado</span>
+          </div>
+        </div>
+        <div class="formula-card">
+          <div class="f-title">Carrossel</div>
+          <div class="formula-steps">
+            <span class="f-step">Título forte</span><span class="f-arrow">→</span>
+            <span class="f-step">Problema</span><span class="f-arrow">→</span>
+            <span class="f-step">Erro</span><span class="f-arrow">→</span>
+            <span class="f-step">Solução</span><span class="f-arrow">→</span>
+            <span class="f-step">Exemplo</span><span class="f-arrow">→</span>
+            <span class="f-step">Resumo</span><span class="f-arrow">→</span>
+            <span class="f-step">Salva esse post</span>
+          </div>
+        </div>
+        <div class="formula-card">
+          <div class="f-title">Stories</div>
+          <div class="formula-steps">
+            <span class="f-step">Manhã · rotina</span><span class="f-arrow">→</span>
+            <span class="f-step">Meio-dia · produto</span><span class="f-arrow">→</span>
+            <span class="f-step">Tarde · bastidor</span><span class="f-arrow">→</span>
+            <span class="f-step">Noite · pergunta</span>
+          </div>
+        </div>
+      </div>
+      <div class="section-title">Organização no Trello</div>
+      <div class="trello-grid" id="trelloGrid"></div>
+    </div>
+  </section>
+
+  <!-- METAS -->
+  <section id="tab-metas">
+    <div class="card">
+      <h2>Metas até 31 de agosto</h2>
+      <div id="goalsList"></div>
+    </div>
+    <div class="golden">
+      <div class="g-label">Regra de ouro</div>
+      <p>"Como posso transformar isso em um conteúdo que alguém salvaria ou enviaria para uma amiga?"</p>
+    </div>
+  </section>
+
+  <footer>Sistema pessoal de conteúdo — Beauty & Lifestyle · atualize a lista de parcerias conforme fechar novas</footer>
+</div>
+
+<script>
+const DAY_DATA = {
+  seg:{label:"Segunda",pilar:"Beauty",tag:"tag-beauty",quadro:"Beauty test",periodos:[
+    {p:"Manhã", tipo:"Story", acao:"Isabella, grave um story mostrando o look do dia e o produto beauty que você vai usar nele."},
+    {p:"Tarde", tipo:"Caixinha de perguntas", acao:"Isabella, faça uma caixinha de perguntas perguntando qual produto beauty elas têm mais dúvida hoje."},
+    {p:"Noite", tipo:"Reels", acao:"Isabella, publique um Reels testando um produto que já tem em casa — gancho: 'esse produto me enganou?'"}
+  ]},
+  ter:{label:"Terça",pilar:"Reviews",tag:"tag-reviews",quadro:"Antes de comprar",periodos:[
+    {p:"Manhã", tipo:"Story", acao:"Isabella, grave um story avisando que hoje tem review de produto novo — cria expectativa."},
+    {p:"Tarde", tipo:"Enquete", acao:"Isabella, faça uma enquete nos stories: 'vocês já usaram esse produto?'"},
+    {p:"Noite", tipo:"Reels", acao:"Isabella, publique um Reels 'vale o investimento?' com o bronze da BP Beauty — resultado em pele real, boa luz."}
+  ]},
+  qua:{label:"Quarta",pilar:"Beauty",tag:"tag-beauty",quadro:"Vale o investimento?",periodos:[
+    {p:"Manhã", tipo:"Story", acao:"Isabella, grave um story do processo da make do dia, mostrando o antes."},
+    {p:"Tarde", tipo:"Caixinha de perguntas", acao:"Isabella, faça uma caixinha de perguntas sobre maquiagem — dúvidas de aplicação, produtos, técnica."},
+    {p:"Noite", tipo:"Reels", acao:"Isabella, publique um Reels com a make finalizada — antes/depois em 3 cortes rápidos."}
+  ]},
+  qui:{label:"Quinta",pilar:"Lifestyle",tag:"tag-lifestyle",quadro:"Minha rotina",periodos:[
+    {p:"Manhã", tipo:"Story", acao:"Isabella, grave um story da sua rotina — diária de modelo ou de trabalho, o que estiver rolando hoje."},
+    {p:"Tarde", tipo:"Enquete", acao:"Isabella, faça uma enquete sobre cabelo ou rotina — algo que gere identificação."},
+    {p:"Noite", tipo:"Reels ou carrossel", acao:"Isabella, publique um Reels ou carrossel com um insight de fé sobre algo que você viveu essa semana."}
+  ]},
+  sex:{label:"Sexta",pilar:"Bastidores",tag:"tag-bastidores",quadro:"Bastidores creator",periodos:[
+    {p:"Manhã", tipo:"Story", acao:"Isabella, grave um story mostrando como está se organizando pra gravar hoje."},
+    {p:"Tarde", tipo:"Caixinha de perguntas", acao:"Isabella, faça uma caixinha de perguntas sobre UGC ou bastidor de creator."},
+    {p:"Noite", tipo:"Reels", acao:"Isabella, publique um Reels ensinando UGC — um erro comum de quem está começando na área."}
+  ]},
+  sab:{label:"Sábado",pilar:"Beauty",tag:"tag-beauty",quadro:"GRWM",periodos:[
+    {p:"Manhã", tipo:"Story", acao:"Isabella, grave um story do processo do GRWM começando — mostra os produtos separados."},
+    {p:"Tarde", tipo:"Enquete", acao:"Isabella, faça uma enquete perguntando o que elas querem ver no GRWM de hoje."},
+    {p:"Noite", tipo:"Reels", acao:"Isabella, publique o Reels do GRWM completo com produtos beauty — se tiver parceria, é o melhor dia pra encaixar, é o de maior alcance."}
+  ]},
+  dom:{label:"Domingo",pilar:"Lifestyle",tag:"tag-lifestyle",quadro:"Favoritos da semana",periodos:[
+    {p:"Manhã", tipo:"Story", acao:"Isabella, grave um story leve de domingo, com o Juan se fizer sentido."},
+    {p:"Tarde", tipo:"Caixinha de perguntas", acao:"Isabella, faça uma caixinha de perguntas sobre os favoritos beauty da semana."},
+    {p:"Noite", tipo:"Carrossel", acao:"Isabella, publique um carrossel com os favoritos beauty da semana."}
+  ]}
+};
+const ORDER = ["seg","ter","qua","qui","sex","sab","dom"];
+const todayKey = ORDER[[1,2,3,4,5,6,0][new Date().getDay()]];
+
+function renderDay(key){
+  const d = DAY_DATA[key];
+  document.getElementById('dayOutput').innerHTML = `
+    <div style="margin-top:20px;">
+      <span class="tag ${d.tag}">${d.pilar}</span>
+      <span style="font-size:13px;color:var(--ink-soft);font-weight:600;">${d.quadro}</span>
+      <ul class="idea-list">${d.periodos.map(i=>`<li><b style="color:var(--wine-deep);">${i.p} · ${i.tipo}</b><br>${i.acao}</li>`).join('')}</ul>
+    </div>`;
+  document.getElementById('parceriaHint').textContent =
+    "Se hoje tiver parceria, poste 1 conteúdo próprio antes ou depois dela. Nunca duas parcerias seguidas.";
+}
+const strip = document.getElementById('dayStrip');
+ORDER.forEach(key=>{
+  const b = document.createElement('div');
+  b.className = 'day-btn' + (key===todayKey ? ' today' : '');
+  b.textContent = DAY_DATA[key].label.slice(0,3);
+  b.dataset.key = key;
+  b.onclick = ()=>{
+    [...strip.children].forEach(c=>c.classList.remove('selected'));
+    b.classList.add('selected');
+    renderDay(key);
+  };
+  strip.appendChild(b);
+});
+[...strip.children].find(c=>c.dataset.key===todayKey).classList.add('selected');
+renderDay(todayKey);
+
+// CALENDÁRIO DO MÊS
+const CALENDAR = [
+  {week:"Semana 1", items:[
+    {fmt:"Reels", txt:"Minha rotina de skincare atual"},
+    {fmt:"Carrossel", txt:"7 produtos que realmente uso"},
+    {fmt:"Reels", txt:"Teste — parceria BP Beauty"},
+    {fmt:"Reels", txt:"Bela Noiva — bastidor do vestido"},
+    {fmt:"Carrossel", txt:"5 erros que eu cometia na maquiagem"}
+  ]},
+  {week:"Semana 2", items:[
+    {fmt:"Reels", txt:"Vale o investimento? — joias"},
+    {fmt:"Carrossel", txt:"Os produtos caros que realmente valem o preço"},
+    {fmt:"Reels", txt:"Parceria Monte Velas"},
+    {fmt:"Reels", txt:"Parceria Use Sleep Wear"},
+    {fmt:"Carrossel", txt:"Minha rotina noturna"}
+  ]},
+  {week:"Semana 3", items:[
+    {fmt:"Reels", txt:"Perfume favorito"},
+    {fmt:"Carrossel", txt:"5 produtos que sempre recompro"},
+    {fmt:"Reels", txt:"Parceria Urban Race"},
+    {fmt:"Reels", txt:"Parceria Gabi Maquiadora"},
+    {fmt:"Carrossel", txt:"Produtos que eu não compraria novamente"}
+  ]},
+  {week:"Semana 4", items:[
+    {fmt:"Reels", txt:"Casa nova"},
+    {fmt:"Carrossel", txt:"Tudo que mudou minha autoestima"},
+    {fmt:"Reels", txt:"Parceria Casa Esfiha"},
+    {fmt:"Reels", txt:"Parceria Sítio Caetê"},
+    {fmt:"Carrossel", txt:"Os produtos mais elogiados que já usei"}
+  ]}
+];
+const calWrap = document.getElementById('calendarBlocks');
+CALENDAR.forEach(w=>{
+  const block = document.createElement('div');
+  block.className = 'week-block';
+  block.innerHTML = `<div class="week-head">${w.week}</div>
+    <div class="cal-grid">
+      ${w.items.map(i=>`<div class="cal-item"><div class="cal-fmt">${i.fmt}</div>${i.txt}</div>`).join('')}
+    </div>`;
+  calWrap.appendChild(block);
+});
+
+// PARCERIAS
+const PARCERIAS = [
+  {name:"Bela Noiva", idea:"5 coisas que fizeram meu vestido parecer mais elegante"},
+  {name:"BP Beauty", idea:"Essa maquiagem realmente dura o dia inteiro?"},
+  {name:"Momo Joias", idea:"Como escolher joias para usar todos os dias"},
+  {name:"Monte Velas", idea:"Como criar um ambiente sofisticado em casa"},
+  {name:"Urban Race", idea:"Vestido de festa — look completo, provador em vídeo, detalhes do caimento"},
+  {name:"Use Sleep Wear", idea:"Dormir melhor realmente melhora sua pele?"},
+  {name:"Gabi Maquiadora", idea:"O que uma maquiadora profissional faz diferente?"},
+  {name:"Casa Esfiha", idea:"O que eu realmente comi no pós casamento"},
+  {name:"Churros", idea:"Vale a pena furar a dieta?"},
+  {name:"DJ", idea:"Mostre emoção nos bastidores, não venda o DJ"},
+  {name:"Assessoria", idea:"Bastidores da organização do casamento"},
+  {name:"Sítio Caetê", idea:"Conte a história do espaço, não venda o local"},
+  {name:"Parceria beauty extra 1", idea:"Rotina completa usando o produto recebido"},
+  {name:"Parceria beauty extra 2", idea:"Vale o investimento? teste de uma semana"},
+  {name:"Parceria lifestyle extra 1", idea:"Como esse produto entrou na sua rotina real"},
+  {name:"Parceria lifestyle extra 2", idea:"Bastidor de um dia usando o item recebido"},
+  {name:"Parceria review extra 1", idea:"Nota de 0 a 10 e por quê"},
+  {name:"Parceria review extra 2", idea:"Compraria de novo? resposta sincera"}
+];
+const pList = document.getElementById('parceriasList');
+const progressFill = document.getElementById('progressFill');
+const progressText = document.getElementById('progressText');
+function updateProgress(){
+  const total = PARCERIAS.length;
+  const done = pList.querySelectorAll('input:checked').length;
+  progressFill.style.width = (done/total*100)+'%';
+  progressText.textContent = done+' / '+total;
+}
+PARCERIAS.forEach((p,i)=>{
+  const row = document.createElement('div');
+  row.className = 'parceria';
+  row.innerHTML = `
+    <input type="checkbox" id="p${i}">
+    <div>
+      <div class="p-name">${p.name}</div>
+      <div class="p-idea">${p.idea}</div>
+    </div>`;
+  const cb = row.querySelector('input');
+  cb.onchange = ()=>{ row.classList.toggle('done', cb.checked); updateProgress(); };
+  pList.appendChild(row);
+});
+updateProgress();
+
+// PARCERIA DO DIA
+const PARCERIA_TEMPLATES = {
+  beauty: {
+    manha: [n=>`Isabella, grave um story de manhã contando que já está se preparando pra parceria da ${n} — mostra a expectativa e deixa o público curioso.`,
+             n=>`Isabella, grave um story de manhã mostrando os produtos da ${n} separados, avisando que o conteúdo vem ainda hoje.`],
+    tarde: [n=>`Isabella, à tarde faça uma caixinha de perguntas perguntando o que elas querem saber sobre a ${n}.`,
+             n=>`Isabella, à tarde faça uma enquete perguntando se elas já conhecem a ${n}.`],
+    noite: [n=>`Isabella, à noite publique um Reels com o resultado do teste da ${n} — mostra se valeu a pena e por quê.`,
+             n=>`Isabella, à noite publique um Reels 'vale o investimento?' com a ${n}, mostrando o resultado.`]
+  },
+  vestuario: {
+    manha: [n=>`Isabella, grave um story de manhã mostrando a peça da ${n} ainda na embalagem ou no cabide, criando expectativa pro look.`],
+    tarde: [n=>`Isabella, à tarde faça uma caixinha de perguntas perguntando qual ocasião elas usariam a peça da ${n}.`],
+    noite: [n=>`Isabella, à noite publique um Reels com o look completo da ${n}, mostrando o caimento e os detalhes.`]
+  },
+  alimentacao: {
+    manha: [n=>`Isabella, grave um story de manhã avisando que hoje tem conteúdo novo da ${n} chegando.`],
+    tarde: [n=>`Isabella, à tarde faça uma enquete perguntando se elas já provaram algo da ${n}.`],
+    noite: [n=>`Isabella, à noite publique um Reels de reação experimentando a ${n}, em tom leve e espontâneo.`]
+  },
+  local: {
+    manha: [n=>`Isabella, grave um story de manhã contando que hoje vai falar sobre a ${n}, gerando expectativa.`],
+    tarde: [n=>`Isabella, à tarde faça uma caixinha de perguntas perguntando o que elas querem saber sobre a ${n}.`],
+    noite: [n=>`Isabella, à noite publique um Reels respondendo sobre a ${n} — como foi a experiência, os detalhes que mais gostou.`]
+  },
+  servico: {
+    manha: [n=>`Isabella, grave um story de manhã contando que hoje vai mostrar o trabalho da ${n}.`],
+    tarde: [n=>`Isabella, à tarde faça uma caixinha de perguntas sobre dúvidas relacionadas ao trabalho da ${n}.`],
+    noite: [n=>`Isabella, à noite publique um Reels mostrando o resultado do trabalho da ${n}, com bastidor incluso.`]
+  }
+};
+document.getElementById('genParceriaBtn').onclick = ()=>{
+  const nome = document.getElementById('parceriaNome').value.trim();
+  const tipo = document.getElementById('parceriaTipo').value;
+  const out = document.getElementById('parceriaOut');
+  if(!nome){
+    out.innerHTML = '<div style="font-size:13px;color:var(--ink-soft);margin-top:14px;">Digite o nome da parceria acima.</div>';
+    return;
+  }
+  const t = PARCERIA_TEMPLATES[tipo];
+  const pick = arr => arr[Math.floor(Math.random()*arr.length)](nome);
+  const blocks = [
+    {p:"Manhã", tipo:"Story · teaser", acao: pick(t.manha)},
+    {p:"Tarde", tipo:"Interação nos stories", acao: pick(t.tarde)},
+    {p:"Noite", tipo:"Entrega principal", acao: pick(t.noite)}
+  ];
+  out.innerHTML = `
+    <div style="margin-top:20px;">
+      <span class="tag tag-beauty">${nome}</span>
+      <ul class="idea-list">${blocks.map(b=>`<li><b style="color:var(--wine-deep);">${b.p} · ${b.tipo}</b><br>${b.acao}</li>`).join('')}</ul>
+    </div>
+    <div class="note">Esse é o giro completo: teaser de manhã cria expectativa, a interação da tarde puxa a audiência pra perto, e a entrega da noite fecha com resultado — isso é o que gera recorrência de quem assiste.</div>`;
+};
+
+// PRODUTOS
+const FORMATS = [
+  n => `Vale o investimento? — teste o(a) ${n} por 3 dias e mostre o resultado em vídeo curto`,
+  n => `Rotina com ${n} — grave usando de forma natural, no seu dia real`,
+  n => `Antes de comprar — 3 coisas que você queria saber sobre ${n} antes de usar`
+];
+document.getElementById('genBtn').onclick = ()=>{
+  const lines = document.getElementById('productInput').value
+    .split('\n').map(l=>l.trim()).filter(Boolean);
+  const out = document.getElementById('productOut');
+  if(lines.length===0){
+    out.innerHTML = '<div style="font-size:13px;color:var(--ink-soft);">Liste ao menos um produto acima.</div>';
+    return;
+  }
+  out.innerHTML = lines.map(name=>`
+    <div class="product-block">
+      <div class="p-title">${name}</div>
+      <ul class="idea-list">
+        ${FORMATS.map(f=>`<li>${f(name)}</li>`).join('')}
+      </ul>
+    </div>`).join('');
+};
+
+// TRELLO
+const TRELLO = [
+  {name:"📥 Banco de ideias", desc:"tudo que ainda não virou roteiro"},
+  {name:"📝 Roteiros", desc:"ideias já escritas, prontas pra gravar"},
+  {name:"🎥 Para gravar", desc:"roteiro pronto, aguardando gravação"},
+  {name:"✂️ Editando", desc:"já gravado, em edição"},
+  {name:"📅 Agendado", desc:"editado, com data de publicação definida"},
+  {name:"🚀 Publicado", desc:"já foi ao ar"},
+  {name:"📊 Viralizou", desc:"passou de 20 mil views — repetir formato"},
+  {name:"🤝 Pendências de marcas", desc:"parcerias aguardando produção"}
+];
+const trelloGrid = document.getElementById('trelloGrid');
+TRELLO.forEach(t=>{
+  const d = document.createElement('div');
+  d.className = 'trello-col';
+  d.innerHTML = `<div class="t-name">${t.name}</div><div class="t-desc">${t.desc}</div>`;
+  trelloGrid.appendChild(d);
+});
+
+// METAS
+const GOALS = [
+  "Publicar 16 Reels (4 por semana)",
+  "Publicar 8 carrosséis (2 por semana)",
+  "Manter Stories diários",
+  "Concluir 8 a 10 parcerias pendentes, adaptadas ao universo beauty/lifestyle",
+  "Responder comentários na primeira hora após cada publicação",
+  "Repetir formato dos Reels acima de 20 mil visualizações"
+];
+const goalsList = document.getElementById('goalsList');
+GOALS.forEach((g,i)=>{
+  const row = document.createElement('div');
+  row.className = 'goal-item';
+  row.innerHTML = `<input type="checkbox" id="g${i}"><span>${g}</span>`;
+  const cb = row.querySelector('input');
+  cb.onchange = ()=> row.classList.toggle('done', cb.checked);
+  goalsList.appendChild(row);
+});
+
+// TABS
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.onclick = ()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+  };
+});
+</script>
+</body>
+</html>
